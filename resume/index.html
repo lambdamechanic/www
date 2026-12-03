@@ -11,6 +11,7 @@ permalink: /resume/
     <p class="eyebrow">{{ cv.headline | escape }}</p>
     <h1>{{ cv.name | escape }}</h1>
     <p>{{ cv.location | escape }}</p>
+    <p>{{ cv.work_rights | escape }}</p>
     <div class="hero-actions">
       <a class="btn primary" href="{{ '/resume/mark-wotton.pdf' | relative_url }}" download>Download résumé (PDF)</a>
       {% for contact in cv.contacts %}
@@ -19,13 +20,6 @@ permalink: /resume/
     </div>
   </header>
   <p class="lede">{{ cv.summary | escape }}</p>
-
-  <section aria-labelledby="resume-skills">
-    <h2 id="resume-skills">Skills</h2>
-    {% for skill in cv.skills %}
-      <p><strong>{{ skill.label | escape }}:</strong> {{ skill.detail | escape }}</p>
-    {% endfor %}
-  </section>
 
   {% assign work_sections = 'experience,earlier_work' | split: ',' %}
   {% for key in work_sections %}
@@ -42,7 +36,22 @@ permalink: /resume/
           {% if job.highlights %}
             <ul>
               {% for highlight in job.highlights %}
-                <li>{{ highlight | escape }}</li>
+                <li>
+                  {% if highlight.text %}
+                    {% if highlight.project %}
+                      {% assign project = cv.projects | where: 'label', highlight.project | first %}
+                      {% assign label = project.label | escape %}
+                      {% capture project_link %}<a href="{{ project.url | escape }}">{{ label }}</a>{% endcapture %}
+                      {{ highlight.text | escape | replace: label, project_link }}
+                    {% else %}
+                      {{ highlight.text | escape }}
+                    {% endif %}
+                    {% if highlight.link %}<a href="{{ highlight.link.url | escape }}">{{ highlight.link.label | escape }}</a>{% endif %}
+                    {% if highlight.web_detail %}{{ highlight.web_detail | escape }}{% endif %}
+                  {% else %}
+                    {{ highlight | escape }}
+                  {% endif %}
+                </li>
               {% endfor %}
             </ul>
           {% endif %}
@@ -50,6 +59,13 @@ permalink: /resume/
       {% endfor %}
     </section>
   {% endfor %}
+
+  <section aria-labelledby="resume-skills">
+    <h2 id="resume-skills">Skills</h2>
+    {% for skill in cv.skills %}
+      <p><strong>{{ skill.label | escape }}:</strong> {{ skill.detail | escape }}</p>
+    {% endfor %}
+  </section>
 
   <section aria-labelledby="resume-projects">
     <h2 id="resume-projects">Selected open source</h2>

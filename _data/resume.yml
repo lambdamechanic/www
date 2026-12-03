@@ -1,14 +1,18 @@
 name: Mark Wotton
 headline: Independent Principal Engineer
 location: Da Nang, Vietnam · Remote with international teams
+work_rights: Australian citizen · E-3 visa pathway for qualifying U.S. roles
 summary: >-
-  Principal engineer and consultant with more than 25 years of experience building complex backends, data pipelines and embedded systems.
-  I specialise in production AI reliability, constraint optimisation and performance, using strong types and property-based tests to keep systems correct from HTTP to the database.
+  I’m a hands-on engineer with 25+ years of experience.
+  I help teams make AI agents more reliable, speed up slow services and solve scheduling problems.
+  My work ranges from evaluating a recruiting copilot’s tool calls to building a crawler that fetched 160 million domains a day.
 contacts:
   - label: mark@lambdamechanic.com
     url: mailto:mark@lambdamechanic.com
-  - label: GitHub
+  - label: Personal GitHub
     url: https://github.com/mwotton
+  - label: LambdaMechanic GitHub
+    url: https://github.com/lambdamechanic
   - label: LinkedIn
     url: https://linkedin.com/in/mwotton
   - label: Book a call
@@ -23,33 +27,48 @@ experience:
     role: Independent consultant
     dates: 2020 to present
     highlights:
-      - Rewrote a latency-sensitive Haskell service for a Sydney startup, taking response times from several minutes to under 500 ms while preserving correctness.
-      - Improved medical rostering at HosPortal by integrating a constraint solver with the existing application in Java and TypeScript.
-      - Created miniTSis to test that the application and solver interpreted roster constraints the same way.
+      - >-
+        Added cache diagnostics to Lookahead’s recruiting copilot and traced why it was reprocessing conversation history.
+        Separated changing context from earlier messages so follow-up questions could reuse cached history while still resolving dates like “tomorrow”.
+      - text: >-
+          Built evaluations for the copilot’s applicant searches and revised its tool instructions, raising correct tool calls from 18/32 to 28/32 on a fixed evaluation set.
+        web_detail: >-
+          Separately, tested routing job classifications to a cheaper model with a fallback for uncertain cases.
+          In offline replay it matched the reference labels on 75 of 80 postings, the same as the more expensive model alone, at 55% lower estimated inference cost.
+      - >-
+        Cut response times for a Sydney startup’s Haskell timesheet service from several minutes to under 500 ms.
+        Replaced pairwise comparisons of time intervals with indexed overlap lookups, and used property-based tests to check the new implementation against the original.
+      - text: >-
+          Recognised a difficult medical rostering problem as constraint optimisation and implemented HosPortal’s solver.
+          It prioritised hard staffing rules, then balanced shift coverage, staff requests and quotas.
+          Built miniTSis to check that the solver and application interpreted roster rules consistently.
+        project: miniTSis
+        link:
+          label: HosPortal’s roster builder
+          url: https://www.hosportal.com/ai-roster-generator/
       - Built BetterTeam’s LLM pipeline for categorising outbound sales leads, caching model calls and running independent steps concurrently to manage throughput and API cost.
       - Built Arachnomancer to infer site structure with LLMs and generate deterministic Scrapy spiders from a base URL, and delivered crawling services and data in Python and Haskell.
-      - Built an LLM decision tree generator for legal questions in Python and a favicon health check service in TypeScript and Rust.
   - organisation: SimSpace
     role: Lead Software Engineer
     dates: Oct 2017 to 2020
     highlights:
-      - Built a resource planner with Squeal and Servant to determine when a proposed network could be built with the resources available.
-      - Designed a query language and compiler for content search, and profiled and optimised database queries.
-      - Wrote squealgen to generate Haskell types from PostgreSQL schemas and integrated it into the build alongside ephemeral database tests with automatic migrations.
+      - Built a resource planner for customers running large SimSpace installations on their own infrastructure. It checked compute capacity, software licences and existing reservations so operators could tell internal users where and when their simulated networks could run.
+      - Designed a search language that combined ranked text search with filters on content fields, and compiled it to PostgreSQL queries. Generated test queries exposed a SQL type error.
+      - Wrote squealgen so the Haskell compiler could check queries against the actual PostgreSQL schema. Integrated it into the build and ran database tests against temporary instances with migrations applied automatically.
   - organisation: BetterTeam
     role: Founding Engineer
     dates: Oct 2015 to Oct 2017
     highlights:
-      - Built email processing, Segment and Intercom integrations, health checks and monitoring for the recruitment platform using Yesod, PostgreSQL and GHCJS.
+      - Built much of BetterTeam’s recruitment web app as part of the founding team, using Yesod, PostgreSQL and GHCJS. Also built email processing, Segment and Intercom integrations, and platform monitoring.
       - The platform went on to record more than a million job postings and 40 million candidates.
   - organisation: MeanPath / LeadStage
     role: CTO
     dates: Oct 2013 to Oct 2015
     highlights:
-      - Built a distributed crawler that collected homepages from 160 million domains daily while limiting load on the sites it visited.
-      - Used Haskell and C with ZeroMQ to distribute fetch work, SQLite for staging and Elasticsearch for search.
-      - Used Haxl to combine crawl results with social data, lead scores, Alexa rankings and shared IP data, selecting sources at runtime.
-      - Also built a streaming domain extractor, an ARIN crawler, a resilient Elasticsearch ingester, a parallel SMTP query engine and a parallel SQLite search alternative.
+      - Built a distributed crawler that fetched homepages from 160 million domains daily. Reliable local DNS resolvers sustained the crawl, and randomising the work queue spread queries across remote DNS servers.
+      - Gave each site a fixed retry budget. Losing a fetch worker cost that site one retry, and the rest of the crawl continued.
+      - Wrote an Elasticsearch upload client that verified writes even when results took time to become visible. With many uploads in flight, the client could afford to wait for confirmation.
+      - At LeadStage, used Haxl to enrich crawl results with lead scores, social data, Alexa rankings and shared IP data, selecting sources at runtime.
   - organisation: NinjaBlocks
     role: Co-founder and CTO
     dates: '2012'
@@ -78,7 +97,7 @@ earlier_work:
 projects:
   - label: Tooltest
     url: https://github.com/lambdamechanic/tooltest
-    detail: Property-based and fuzz testing for MCP servers, covering advertised input and output contracts and stateful tool sequences.
+    detail: Finds failures in MCP tools that coding agents silently work around and reduces them to reproducible examples.
   - label: miniTSis
     url: https://github.com/lambdamechanic/miniTSis
     detail: Hypothesis-style property-based testing for TypeScript, ported from minithesis.
