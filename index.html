@@ -36,16 +36,18 @@ homepage: true
       <article class="card highlight">
         <h3>Multiple minutes to under 500&nbsp;ms</h3>
         <p>
-          Diagnosed and rewrote a latency-sensitive Haskell service for a Sydney startup, reducing response times from multiple minutes to under 500 milliseconds while maintaining correctness.
+          To find shifts that started on a Sunday, a Sydney startup’s Haskell timesheet service compared every shift with every Sunday in the query period.
+          I indexed the time intervals so the service could check just the overlaps, and used property-based tests to compare the results with the original implementation.
         </p>
       </article>
       <article class="card highlight">
         <h3>HosPortal: constraint-based rostering</h3>
         <p>
-          Recognised a difficult rostering problem as constraint optimisation, selected and integrated a solver, and built a clean interface to the existing application.
+          Recognised a difficult rostering problem as constraint optimisation and implemented HosPortal’s rostering solver using an existing library.
+          Modelled which staff could work each shift and how to balance coverage, staff requests and quotas.
           Used property-based tests to check correspondence between the application and solver models.
         </p>
-        <a class="card-link" href="https://www.hosportal.com/features/ai/">HosPortal’s roster builder</a>
+        <a class="card-link" href="https://www.hosportal.com/ai-roster-generator/">HosPortal’s roster builder</a>
       </article>
       <article class="card highlight">
         <h3>BetterTeam: LLM categorisation</h3>
@@ -154,6 +156,9 @@ homepage: true
       <p>
         I’m looking for hands-on engineering work with room to make a lasting contribution.
       </p>
+      <p>
+        <a class="card-link" href="{{ '/resume/' | relative_url }}">Read my résumé</a>
+      </p>
     </div>
     <aside class="about-card">
       <h3>Based in Da Nang, Vietnam</h3>
@@ -162,7 +167,7 @@ homepage: true
       </p>
       <h3>Past collaborators</h3>
       <ul>
-        <li><a href="https://www.hosportal.com/features/ai/">HosPortal</a></li>
+        <li><a href="https://www.hosportal.com/ai-roster-generator/">HosPortal</a></li>
         <li><a href="https://paidright.io">PaidRight</a></li>
         <li><a href="https://www.betterteam.com">BetterTeam</a></li>
       </ul>

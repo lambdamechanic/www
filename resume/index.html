@@ -1,0 +1,84 @@
+---
+layout: default
+title: Mark Wotton’s résumé
+description: "Mark Wotton’s experience as an independent principal engineer specialising in production AI, complex backends and constraint optimisation."
+permalink: /resume/
+---
+
+{% assign cv = site.data.resume %}
+<article class="container section resume" lang="en-AU">
+  <header class="section-heading">
+    <p class="eyebrow">{{ cv.headline | escape }}</p>
+    <h1>{{ cv.name | escape }}</h1>
+    <p>{{ cv.location | escape }}</p>
+    <p>{{ cv.work_rights | escape }}</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ '/resume/mark-wotton.pdf' | relative_url }}" download>Download résumé (PDF)</a>
+      {% for contact in cv.contacts %}
+        <a href="{{ contact.url | escape }}">{{ contact.label | escape }}</a>
+      {% endfor %}
+    </div>
+  </header>
+  <p class="lede">{{ cv.summary | escape }}</p>
+
+  {% assign work_sections = 'experience,earlier_work' | split: ',' %}
+  {% for key in work_sections %}
+    <section aria-labelledby="resume-{{ key }}">
+      <h2 id="resume-{{ key }}">{% if key == 'experience' %}Experience{% else %}Earlier work{% endif %}</h2>
+      {% for job in cv[key] %}
+        <div class="resume-role">
+          <h3>{{ job.organisation | escape }}</h3>
+          {% if job.role or job.dates %}
+            <p class="resume-role-meta">
+              {{ job.role | escape }}{% if job.role and job.dates %} · {% endif %}{{ job.dates | escape }}
+            </p>
+          {% endif %}
+          {% if job.highlights %}
+            <ul>
+              {% for highlight in job.highlights %}
+                <li>
+                  {% if highlight.text %}
+                    {% if highlight.project %}
+                      {% assign project = cv.projects | where: 'label', highlight.project | first %}
+                      {% assign label = project.label | escape %}
+                      {% capture project_link %}<a href="{{ project.url | escape }}">{{ label }}</a>{% endcapture %}
+                      {{ highlight.text | escape | replace: label, project_link }}
+                    {% else %}
+                      {{ highlight.text | escape }}
+                    {% endif %}
+                    {% if highlight.link %}<a href="{{ highlight.link.url | escape }}">{{ highlight.link.label | escape }}</a>{% endif %}
+                    {% if highlight.web_detail %}{{ highlight.web_detail | escape }}{% endif %}
+                  {% else %}
+                    {{ highlight | escape }}
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </section>
+  {% endfor %}
+
+  <section aria-labelledby="resume-skills">
+    <h2 id="resume-skills">Skills</h2>
+    {% for skill in cv.skills %}
+      <p><strong>{{ skill.label | escape }}:</strong> {{ skill.detail | escape }}</p>
+    {% endfor %}
+  </section>
+
+  <section aria-labelledby="resume-projects">
+    <h2 id="resume-projects">Selected open source</h2>
+    <ul>
+      {% for project in cv.projects %}
+        <li><a href="{{ project.url | escape }}">{{ project.label | escape }}</a>: {{ project.detail | escape }}</li>
+      {% endfor %}
+    </ul>
+    <p>{{ cv.contributions | escape }}</p>
+  </section>
+
+  <section aria-labelledby="resume-education">
+    <h2 id="resume-education">Education</h2>
+    <p>{{ cv.education.qualification | escape }}, {{ cv.education.institution | escape }}</p>
+  </section>
+</article>
