@@ -1,0 +1,94 @@
+name: Mark Wotton
+headline: Independent Principal Engineer
+location: Da Nang, Vietnam · Remote with international teams
+summary: >-
+  Principal engineer and consultant with more than 25 years of experience building complex backends, data pipelines and embedded systems.
+  I specialise in production AI reliability, constraint optimisation and performance, using strong types and property-based tests to keep systems correct from HTTP to the database.
+contacts:
+  - label: mark@lambdamechanic.com
+    url: mailto:mark@lambdamechanic.com
+  - label: GitHub
+    url: https://github.com/mwotton
+  - label: LinkedIn
+    url: https://linkedin.com/in/mwotton
+  - label: Book a call
+    url: https://calendly.com/mark-lambdamechanic/30min
+skills:
+  - label: Engineering
+    detail: LLM orchestration and evaluation, constraint solving, query profiling, property-based testing, web crawling and embedded systems
+  - label: Technologies
+    detail: Haskell, Python, TypeScript, Rust, Java, C, PostgreSQL, shell, Perl and Ruby
+experience:
+  - organisation: LambdaMechanic (LambdaLabs OU)
+    role: Independent consultant
+    dates: 2020 to present
+    highlights:
+      - Rewrote a latency-sensitive Haskell service for a Sydney startup, taking response times from several minutes to under 500 ms while preserving correctness.
+      - Improved medical rostering at HosPortal by integrating a constraint solver with the existing application in Java and TypeScript.
+      - Created miniTSis to test that the application and solver interpreted roster constraints the same way.
+      - Built BetterTeam’s LLM pipeline for categorising outbound sales leads, caching model calls and running independent steps concurrently to manage throughput and API cost.
+      - Built Arachnomancer to infer site structure with LLMs and generate deterministic Scrapy spiders from a base URL, and delivered crawling services and data in Python and Haskell.
+      - Built an LLM decision tree generator for legal questions in Python and a favicon health check service in TypeScript and Rust.
+  - organisation: SimSpace
+    role: Lead Software Engineer
+    dates: Oct 2017 to 2020
+    highlights:
+      - Built a resource planner with Squeal and Servant to determine when a proposed network could be built with the resources available.
+      - Designed a query language and compiler for content search, and profiled and optimised database queries.
+      - Wrote squealgen to generate Haskell types from PostgreSQL schemas and integrated it into the build alongside ephemeral database tests with automatic migrations.
+  - organisation: BetterTeam
+    role: Founding Engineer
+    dates: Oct 2015 to Oct 2017
+    highlights:
+      - Built email processing, Segment and Intercom integrations, health checks and monitoring for the recruitment platform using Yesod, PostgreSQL and GHCJS.
+      - The platform went on to record more than a million job postings and 40 million candidates.
+  - organisation: MeanPath / LeadStage
+    role: CTO
+    dates: Oct 2013 to Oct 2015
+    highlights:
+      - Built a distributed crawler that collected homepages from 160 million domains daily while limiting load on the sites it visited.
+      - Used Haskell and C with ZeroMQ to distribute fetch work, SQLite for staging and Elasticsearch for search.
+      - Used Haxl to combine crawl results with social data, lead scores, Alexa rankings and shared IP data, selecting sources at runtime.
+      - Also built a streaming domain extractor, an ARIN crawler, a resilient Elasticsearch ingester, a parallel SMTP query engine and a parallel SQLite search alternative.
+  - organisation: NinjaBlocks
+    role: Co-founder and CTO
+    dates: '2012'
+    highlights:
+      - Built an IoT system with a Haskell backend and C device firmware communicating over ZeroMQ.
+earlier_work:
+  - organisation: Bigcommerce
+    dates: '2013'
+  - organisation: Upguard
+    dates: 2012 to 2013
+  - organisation: Key Options
+    dates: 2010 to 2012
+  - organisation: Westfield
+    dates: 2009 to 2010
+  - organisation: 'X-Men Origins: Wolverine'
+    role: Electronics work
+    dates: '2007'
+    highlights:
+      - Soldered the lighting electronics for the adamantium injection scene.
+  - organisation: Doha Asian Games ceremonies
+    role: Programmer
+    dates: 2006 to 2007
+    highlights:
+      - Wrote a small operating system for a custom PIC board that could be programmed from a handheld device for complex lighting cues.
+  - organisation: Optus
+projects:
+  - label: Tooltest
+    url: https://github.com/lambdamechanic/tooltest
+    detail: Property-based and fuzz testing for MCP servers, covering advertised input and output contracts and stateful tool sequences.
+  - label: miniTSis
+    url: https://github.com/lambdamechanic/miniTSis
+    detail: Hypothesis-style property-based testing for TypeScript, ported from minithesis.
+  - label: roboservant
+    url: https://github.com/mwotton/roboservant
+    detail: Type-driven fuzzer for Servant APIs.
+  - label: squealgen
+    url: https://github.com/mwotton/squealgen
+    detail: Generates Haskell types from PostgreSQL schemas.
+contributions: Contributed patches to Squeal, Yesod, Intero, sqlite3-lz4, quickjs-hs and Haskell bindings for Mandrill and Slack.
+education:
+  qualification: BSc (Hons)
+  institution: University of Sydney

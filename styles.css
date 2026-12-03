@@ -718,3 +718,37 @@ h1 {
 #labs {
   margin-top: 2rem;
 }
+
+.resume {
+  max-width: 52rem;
+}
+
+.resume section {
+  margin-top: 2.5rem;
+}
+
+.resume-role + .resume-role {
+  margin-top: 1.4rem;
+}
+
+.resume-role h3,
+.resume-role-meta {
+  margin-bottom: 0;
+}
+
+.resume-role-meta {
+  margin-top: 0.25rem;
+}
+
+.resume li + li {
+  margin-top: 0.35rem;
+}
+
+.resume .hero-actions {
+  align-items: center;
+}
+
+.resume a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
