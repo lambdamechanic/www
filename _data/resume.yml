@@ -46,13 +46,15 @@ experience:
         link:
           label: HosPortal’s roster builder
           url: https://www.hosportal.com/ai-roster-generator/
-      - Built BetterTeam’s LLM pipeline for categorising outbound sales leads, caching model calls and running independent steps concurrently to manage throughput and API cost.
+      - >-
+        Built BetterTeam’s pipeline for categorising outbound sales leads.
+        It reused cached model responses to cut API calls and ran independent steps in parallel.
       - Built Arachnomancer to infer site structure with LLMs and generate deterministic Scrapy spiders from a base URL, and delivered crawling services and data in Python and Haskell.
   - organisation: SimSpace
     role: Lead Software Engineer
     dates: Oct 2017 to 2020
     highlights:
-      - Built a resource planner for customers running large SimSpace installations on their own infrastructure. It checked compute capacity, software licences and existing reservations so operators could tell internal users where and when their simulated networks could run.
+      - Built a planner that showed SimSpace operators which simulated networks they could run, where and when, given their compute capacity, licences and existing reservations.
       - Designed a search language that combined ranked text search with filters on content fields, and compiled it to PostgreSQL queries. Generated test queries exposed a SQL type error.
       - Wrote squealgen so the Haskell compiler could check queries against the actual PostgreSQL schema. Integrated it into the build and ran database tests against temporary instances with migrations applied automatically.
   - organisation: BetterTeam
